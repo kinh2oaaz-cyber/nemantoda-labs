@@ -323,13 +323,16 @@ function drawPath(p, n) {
   p.style.visibility = n > 0 ? "visible" : "hidden";
   if (n > 0 && !p.style.stroke) p.style.stroke = INKS[ink % INKS.length];
 }
+function getPen() { return document.getElementById('sig-pen') || document.getElementById('pen'); }
 function movePenTo(p, n) {
-  const pen = $("#pen");
+  const pen = getPen();
   if (!pen || !p._len) return;
   const pt = p.getPointAtLength(p._len * n).matrixTransform(p.getScreenCTM());
   pen.style.opacity = "1";
-  // offset so pen tip lands on stroke point
-  pen.style.transform = `translate(${pt.x - 8}px,${pt.y - 86}px)`;
+  const isSig = pen.id === 'sig-pen';
+  const ox = isSig ? 8 : 18;
+  const oy = isSig ? 86 : 8;
+  pen.style.transform = `translate(${pt.x - ox}px,${pt.y - oy}px)`;
 }
 
 /* ---------- Signature (hero) ---------- */

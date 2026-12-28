@@ -66,7 +66,7 @@
         const src = s.getAttribute('src') || '';
         const txt = s.textContent || '';
         if (src.includes('site-shell.js') || src.includes('page-transition.js')) return false;
-        if ((//script.js(?|$)/.test(src)) || (//cms-loader.js(?|$)/.test(src)) || src === 'script.js') return false;
+        if (/script\.js(\?|$)/.test(src) || /cms-loader\.js(\?|$)/.test(src)) return false;
         return !!src || txt.includes('mountRotaryDial') || txt.includes('mountCircularCarousel') || txt.includes('mountLanyard') || txt.includes('mountHeroAscii') || txt.includes('mountPerspectiveTunnel') || txt.includes('mountOrbitImages') || txt.includes('mountGhostCursor') || txt.includes('mountScrollStepFeatures') || txt.includes('mountFolder') || txt.includes('__nlMount');
       });
 
