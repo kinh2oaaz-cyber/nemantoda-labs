@@ -24,6 +24,7 @@ export function mountPerspectiveTunnel(container, opts = {}) {
       <div class="pth-scene"></div>
       <div class="pth-vignette" aria-hidden="true"></div>
       <div class="pth-center">
+        <div id="pth-electric-logo" class="pth-electric-logo" aria-hidden="true"></div>
         <p class="pth-eyebrow">${opts.eyebrow || 'A Technology Company · Nemantoda Labs'}</p>
         <h1 class="pth-title">${opts.title || "Building What's Next,<br><span class='pth-title-muted'>Together.</span>"}</h1>
         <p class="pth-desc">${opts.description || 'We build software, applications and digital products designed to solve real problems.'}</p>

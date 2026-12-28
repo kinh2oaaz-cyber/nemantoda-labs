@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <link rel="stylesheet" href="assets/orbit-images.css?v=6">
   <link rel="stylesheet" href="./assets/folder.css?v=1" />
   <link rel="stylesheet" href="./assets/scroll-step-features.css?v=1" />
@@ -159,6 +159,27 @@
         });
       } catch(e) {}
 
+      // Electric logo above hero eyebrow
+      try {
+        const el = await import(base + 'assets/electric-logo.js?v=1');
+        const logoMount = document.getElementById('pth-electric-logo');
+        if (logoMount && el.mountElectricLogo) {
+          if (typeof window.__nlCleanupElectricLogo === 'function') { try { window.__nlCleanupElectricLogo(); } catch(e){} }
+          window.__nlCleanupElectricLogo = await el.mountElectricLogo(logoMount, {
+            src: base + 'assets/brand/nemantoda-labs-logo.png',
+            color: '#f2f2f2',
+            glowColor: '#bfbfbf',
+            scale: 0.72,
+            strands: 4,
+            bend: 0.6,
+            crackle: 1.4,
+            arcs: 1,
+            speed: 2.2,
+            interactive: true
+          });
+        }
+      } catch(e) {}
+
       // Orbit images (moments, below lanyard)
       try {
         const orbit = await import(base + 'assets/orbit-images.js?v=6');
@@ -221,7 +242,7 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/site-shell.js?v=13"></script>
+  <script src="assets/site-shell.js?v=14"></script>
   <script src="script.js?v=11"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   if (window.__nlPageTransition) return;
@@ -98,7 +98,7 @@
       });
 
       // cleanup previous page-mounted components before swap-in scripts
-      ['__nlCleanupTunnel','__nlCleanupOrbit','__nlCleanupLanyard'].forEach((k) => {
+      ['__nlCleanupTunnel','__nlCleanupOrbit','__nlCleanupLanyard','__nlCleanupElectricLogo'].forEach((k) => {
         try { const fn = window[k]; if (typeof fn === 'function') fn(); } catch (e) {}
         window[k] = null;
       });

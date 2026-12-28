@@ -205,7 +205,7 @@
 
   // page transition
   const pt = document.createElement('script');
-  pt.src = base + 'assets/page-transition.js?v=11';
+  pt.src = base + 'assets/page-transition.js?v=12';
   pt.defer = true;
   document.body.appendChild(pt);
 
