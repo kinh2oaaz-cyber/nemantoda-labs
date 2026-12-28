@@ -61,6 +61,15 @@
       const curMain = document.querySelector('main');
       if (!newMain || !curMain) throw new Error('missing main');
 
+      // collect scripts BEFORE replacing main (replaceWith moves newMain out of doc)
+      const scripts = Array.from(doc.querySelectorAll('script')).filter(s => {
+        const src = s.getAttribute('src') || '';
+        const txt = s.textContent || '';
+        if (src.includes('site-shell.js') || src.includes('page-transition.js')) return false;
+        if ((//script.js(?|$)/.test(src)) || (//cms-loader.js(?|$)/.test(src)) || src === 'script.js') return false;
+        return !!src || txt.includes('mountRotaryDial') || txt.includes('mountCircularCarousel') || txt.includes('mountLanyard') || txt.includes('mountHeroAscii') || txt.includes('mountPerspectiveTunnel') || txt.includes('mountOrbitImages') || txt.includes('mountGhostCursor') || txt.includes('mountScrollStepFeatures') || txt.includes('mountFolder') || txt.includes('__nlMount');
+      });
+
       document.title = doc.title || document.title;
       curMain.replaceWith(newMain);
 
@@ -111,13 +120,6 @@
 
       // re-run page-specific scripts from fetched doc
       document.querySelectorAll('[data-nl-page-script]').forEach(n => n.remove());
-      const scripts = Array.from(doc.querySelectorAll('script')).filter(s => {
-        const src = s.getAttribute('src') || '';
-        const txt = s.textContent || '';
-        if (src.includes('site-shell.js') || src.includes('page-transition.js')) return false;
-        if (src.endsWith('script.js') || src.endsWith('cms-loader.js')) return false;
-        return !!src || txt.includes('mountRotaryDial') || txt.includes('mountCircularCarousel') || txt.includes('mountLanyard') || txt.includes('mountHeroAscii') || txt.includes('mountPerspectiveTunnel') || txt.includes('mountOrbitImages') || txt.includes('mountGhostCursor') || txt.includes('mountScrollStepFeatures') || txt.includes('mountFolder') || txt.includes('__nlMount');
-      });
       for (const s of scripts) {
         const ns = document.createElement('script');
         for (const attr of Array.from(s.attributes)) ns.setAttribute(attr.name, attr.value);
