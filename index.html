@@ -153,12 +153,19 @@
       const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
       const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const idle = (fn) => ('requestIdleCallback' in window) ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 150);
+      const whenVisible = (el, fn, rootMargin='200px') => {
+        if (!el) return;
+        if (!('IntersectionObserver' in window)) { fn(); return; }
+        const io = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin });
+        io.observe(el);
+      };
 
       const mountTunnel = async () => {
         const el = document.getElementById('tunnel-mount');
         if (!el || el.dataset.mounted === '1') return;
         try {
-          const m = await import(base + 'assets/perspective-tunnel.js?v=7');
+          const m = await import(base + 'assets/perspective-tunnel.js?v=8');
           if (!document.getElementById('tunnel-mount')) return;
           if (typeof window.__nlCleanupTunnel === 'function') { try { window.__nlCleanupTunnel(); } catch(e){} }
           el.dataset.mounted = '1';
@@ -185,9 +192,9 @@
           logoMount.dataset.mounted = '1';
           window.__nlCleanupElectricLogo = await el.mountElectricLogo(logoMount, {
             src: base + 'assets/brand/nemantoda-labs-logo.png',
-            color: '#f2f2f2', glowColor: '#9a9a9a', scale: 0.72, strands: lowPower ? 2 : 4,
-            bend: 0.6, crackle: lowPower ? 0.8 : 1.4, arcs: lowPower ? 0 : 1, speed: lowPower ? 1.4 : 2.2,
-            intensity: lowPower ? 0.45 : 0.65, glow: lowPower ? 0.3 : 0.45, interactive: !coarse && !lowPower
+            color: '#f2f2f2', glowColor: '#9a9a9a', scale: 0.72, strands: lowPower ? 2 : 3,
+            bend: 0.6, crackle: lowPower ? 0.7 : 1.0, arcs: lowPower ? 0 : 1, speed: lowPower ? 1.2 : 1.8,
+            intensity: lowPower ? 0.4 : 0.55, glow: lowPower ? 0.25 : 0.35, interactive: !coarse && !lowPower
           });
         } catch(e) {}
       };
@@ -206,12 +213,12 @@
           const itemSize = window.innerWidth < 700 ? 68 : 90;
           window.__nlCleanupOrbit = orbit.mountOrbitImages(el, {
             images: [
-              'https://picsum.photos/300/300?grayscale&random=1',
-              'https://picsum.photos/300/300?grayscale&random=2',
-              'https://picsum.photos/300/300?grayscale&random=3',
-              'https://picsum.photos/300/300?grayscale&random=4',
-              'https://picsum.photos/300/300?grayscale&random=5',
-              'https://picsum.photos/300/300?grayscale&random=6'
+              'https://picsum.photos/200/200?grayscale&random=1',
+              'https://picsum.photos/200/200?grayscale&random=2',
+              'https://picsum.photos/200/200?grayscale&random=3',
+              'https://picsum.photos/200/200?grayscale&random=4',
+              'https://picsum.photos/200/200?grayscale&random=5',
+              'https://picsum.photos/200/200?grayscale&random=6'
             ],
             shape: 'ellipse', radiusX, radiusY, rotation: -8,
             duration: lowPower ? 45 : 30, itemSize, depth: 0.6, showPath: true,
@@ -223,7 +230,9 @@
       const mountLanyardFn = async () => {
         const el = document.getElementById('hero-lanyard');
         if (!el || el.dataset.mounted === '1') return;
-        if (coarse || lowPower || reduce) { el.style.minHeight = '420px'; return; }
+        // Skip heavy 3D lanyard on low-end/mobile/reduced motion or average devices.
+        const can3D = !coarse && !reduce && !lowPower && (navigator.hardwareConcurrency || 4) >= 6 && (navigator.deviceMemory || 4) >= 8;
+        if (!can3D) { el.style.minHeight = window.innerWidth < 700 ? '320px' : '420px'; return; }
         try {
           const mod = await import(base + 'assets/lanyard.js?v=6');
           if (!document.getElementById('hero-lanyard') || !mod.mountLanyard) return;
@@ -244,16 +253,17 @@
       window.__nlMountOrbit = mountOrbit;
       window.__nlMountLanyard = mountLanyardFn;
 
+      // Mount hero immediately (above the fold), defer the rest.
       await mountTunnel();
-      await mountElectricLogo();
-      await mountOrbit();
-      await mountLanyardFn();
+      idle(() => mountElectricLogo());
+      whenVisible(document.getElementById('hero-lanyard') || document.getElementById('lanyard'), () => idle(() => mountLanyardFn()), '300px');
+      whenVisible(document.getElementById('moments-orbit-mount'), () => idle(() => mountOrbit()), '200px');
     </script>
   </main>
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/site-shell.js?v=17"></script>
+  <script src="assets/site-shell.js?v=18"></script>
   <script src="script.js?v=13"></script>
   <script src="./assets/cms-loader.js?v=2" defer></script>
 </body>

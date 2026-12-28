@@ -180,8 +180,11 @@
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-      // Skip heavy WebGL cursor on mobile/coarse pointers and low-end devices.
-      if (coarse || lowPower) return;
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      // Skip heavy WebGL cursor on mobile/coarse pointers and low-end/average devices for performance.
+      if (coarse || lowPower || saveData) return;
+      const highEnd = (navigator.hardwareConcurrency || 0) >= 8 && (navigator.deviceMemory || 0) >= 8;
+      if (!highEnd) return;
       let mountEl = document.getElementById('ghost-cursor-mount');
       if (!mountEl) {
         mountEl = document.createElement('div');

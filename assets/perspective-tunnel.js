@@ -1,6 +1,6 @@
 export function mountPerspectiveTunnel(container, opts = {}) {
   if (!container) return () => {};
-  const u = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`;
+  const u = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=640&q=60`;
   const DEFAULTS = [
     { src: u('1765776035390-e9f3d5080cb3'), title: 'Soft Curve', place: 'Structure' },
     { src: u('1763046289892-857b83dc070f'), title: 'White Stair', place: 'Form' },
@@ -15,7 +15,8 @@ export function mountPerspectiveTunnel(container, opts = {}) {
     { src: u('1549791084-5f78368b208b'), title: 'Plane & Sky', place: 'Future' }
   ];
   const lowPower = !!opts.lowPower || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  const panels = (opts.panels || (lowPower ? DEFAULTS.filter((_,i)=> i % 2 === 0 || i < 2).slice(0,7) : DEFAULTS));
+  const basePanels = opts.panels || DEFAULTS;
+  const panels = lowPower ? basePanels.filter((_,i)=> i % 2 === 0 || i < 2).slice(0,6) : basePanels.slice(0, 8);
   const speed = opts.speed ?? 1;
   const FAR = 3000;
   const NEAR = 620;
@@ -53,7 +54,7 @@ export function mountPerspectiveTunnel(container, opts = {}) {
     item.className = 'pth-item';
     item.innerHTML = `
       <div class="pth-card">
-        <img src="${p.src}" alt="${p.title}" draggable="false" loading="${i < 4 ? 'eager' : 'lazy'}" />
+        <img src="${p.src}" alt="${p.title}" draggable="false" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
         <div class="pth-fog"></div>
       </div>
       <p class="pth-meta"><span>${p.title}</span><span>${String(i+1).padStart(2,'0')}</span></p>`;
@@ -86,7 +87,7 @@ export function mountPerspectiveTunnel(container, opts = {}) {
   let visible = true;
   const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => { visible = !!(entries[0] && entries[0].isIntersecting); if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: 0.05 }) : null;
   if (io) io.observe(root);
-  const minFrame = lowPower ? 1000 / 30 : 0;
+  const minFrame = lowPower ? 1000 / 24 : 1000 / 30;
   let lastDraw = 0;
   const frame = (now) => {
     if (!visible) { raf = 0; return; }
