@@ -1,5 +1,5 @@
 ﻿/**
- * NEMANTODA LABS â€” Site Script
+ * NEMANTODA LABS - Site Script
  * ==========================================================
  * EDITABLE CONFIGURATION (edit this section first)
  * ==========================================================
@@ -21,7 +21,7 @@ const BRAND = {
   inkColor: "#2166D5"
 };
 
-/** SERVICES â€” show only capabilities you are ready to offer. */
+/** SERVICES - show only capabilities you are ready to offer. */
 const SERVICES = [
   { icon: "web",      name: "Websites & Digital Experiences", description: "Modern company websites, landing pages, and content-led experiences that make a clear, confident impression." },
   { icon: "app",      name: "Web Applications",               description: "Dashboards, portals, and browser-based products built around real workflows and practical needs." },
@@ -32,13 +32,13 @@ const SERVICES = [
 ];
 
 /**
- * PROJECTS â€” add only real, founder-approved projects.
+ * PROJECTS - add only real, founder-approved projects.
  * { id, title, category, summary, image, liveUrl, caseStudyUrl, status }
  * IMPORTANT: no fake client work. Label concepts/internal projects honestly.
  */
 const PROJECTS = [];
 
-/* INK PALETTE â€” bottle tap cycles these. New colour applies to strokes not yet started. */
+/* INK PALETTE - bottle tap cycles these. New colour applies to strokes not yet started. */
 const INKS = ["#2166D5", "#12345B", "#69B4F2", "#0B0F14"];
 const INK_NAMES = ["Electric blue", "Blue-black", "Sky blue", "Charcoal"];
 
@@ -180,12 +180,12 @@ function applyBrand() {
   const contactNote = $("#contact-note");
 
   if (email) {
-    const mailto = `mailto:${email}?subject=${encodeURIComponent("Project inquiry â€” Nemantoda Labs")}`;
+    const mailto = `mailto:${email}?subject=${encodeURIComponent("Project inquiry - Nemantoda Labs")}`;
     if (emailDisplay) emailDisplay.innerHTML = `<a href="${mailto}">${escapeHtml(email)}</a>`;
     if (detailEmail) detailEmail.innerHTML = `<a href="${mailto}">${escapeHtml(email)}</a>`;
     if (footerEmailItem) footerEmailItem.innerHTML = `<a href="${mailto}">${escapeHtml(email)}</a>`;
     if (primaryCta) primaryCta.href = mailto;
-    if (contactNote) contactNote.textContent = "Weâ€™ll get back to you as soon as we can.";
+    if (contactNote) contactNote.textContent = "We'll get back to you as soon as we can.";
   } else {
     if (emailDisplay) emailDisplay.textContent = "[ADD_PUBLIC_COMPANY_EMAIL]";
     if (detailEmail) detailEmail.textContent = "[ADD_PUBLIC_COMPANY_EMAIL]";
