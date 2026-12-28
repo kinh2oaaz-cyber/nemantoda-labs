@@ -1,4 +1,4 @@
-﻿(async function () {
+﻿window.__nlApplyCms = async function () {
   try {
     const candidates = ['/nemantoda-labs/cms-config.json', './cms-config.json', '../cms-config.json', '../../cms-config.json'];
     let cfg = null;
@@ -164,4 +164,5 @@
   } catch (e) {
     // fail silently; static site remains functional
   }
-})();
+};
+window.__nlApplyCms();

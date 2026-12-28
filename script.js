@@ -284,7 +284,12 @@ setInk();
 
 function initInkBottle() {
   const btn = $("#ink-bottle-btn");
-  if (!btn) return;
+  if (!btn || btn.dataset.bound === "1") { 
+    const fill = $("#ink-fill");
+    if (fill) fill.style.fill = INKS[ink % INKS.length];
+    return; 
+  }
+  btn.dataset.bound = "1";
   const pop = $("#ink-pop");
   const fill = $("#ink-fill");
   const applyFill = () => { if (fill) fill.style.fill = INKS[ink % INKS.length]; };
@@ -418,24 +423,33 @@ function schedule() {
 function endIntro() {
   if (!intro) return;
   intro = false;
+  window.__nlIntroPlayed = true;
   cancelAnimationFrame(raf);
   strokes.forEach(p => drawPath(p, 1));
+  const penEl = getPen();
+  if (penEl) penEl.style.opacity = "0";
   document.body.classList.remove("intro");
   const skip = $("#skip-intro-btn");
   if (skip) skip.hidden = true;
   schedule();
 }
+window.__nlEndIntro = endIntro;
 
 function runIntro() {
+  const sigEl = document.getElementById('sig');
+  if (!sigEl) return;
+  if (!strokes.length || sig !== sigEl) { sig = sigEl; buildSignature(); }
   // Only animate intro when at top, no hash, motion allowed, and fine pointer desktop
   const canAnimate = !reduce && window.scrollY < 10 && !location.hash && !isCoarsePointer() && window.innerWidth >= 900;
-  if (!canAnimate) {
+  // If we already played the intro once this session, or can't animate, just show final state
+  if (!canAnimate || window.__nlIntroPlayed) {
     strokes.forEach(p => drawPath(p, 1));
     const skip = $("#skip-intro-btn");
     if (skip) skip.hidden = true;
-    // show hero elements (they're visible by default now)
+    const pen = getPen(); if (pen) pen.style.opacity = '0';
     return;
   }
+  if (intro) return;
 
   intro = true;
   document.body.classList.add("intro");
@@ -719,6 +733,13 @@ window.__nlInitPage = function(){
   try{ window.PROJECTS = PROJECTS; window.renderProjects = renderProjects; renderProjects(); }catch(e){}
   try{ initReveal(); }catch(e){}
   try{ applyBrand(); }catch(e){}
+  try{ initInkBottle(); }catch(e){}
+  try{ buildSignature(); }catch(e){}
+  try{ buildDoodles(); }catch(e){}
+  try{ runIntro(); }catch(e){}
+  try{ if (window.__nlMountTunnel) window.__nlMountTunnel(); }catch(e){}
+  try{ if (window.__nlMountElectricLogo) window.__nlMountElectricLogo(); }catch(e){}
+  try{ if (window.__nlMountOrbit) window.__nlMountOrbit(); }catch(e){}
   try{ if (window.__nlMountHeroAscii) window.__nlMountHeroAscii(); }catch(e){}
   try{ if (window.__nlMountLanyard) window.__nlMountLanyard(); }catch(e){}
 };

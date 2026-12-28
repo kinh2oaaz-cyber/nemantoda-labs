@@ -178,6 +178,10 @@
   (async () => {
     try {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      // Skip heavy WebGL cursor on mobile/coarse pointers and low-end devices.
+      if (coarse || lowPower) return;
       let mountEl = document.getElementById('ghost-cursor-mount');
       if (!mountEl) {
         mountEl = document.createElement('div');
@@ -190,14 +194,11 @@
       const mod = await import(new URL(base + 'assets/ghost-cursor.js?v=7', window.location.href).href);
       if (!mod.mountGhostCursor || mountEl.dataset.mounted === '1') return;
       mountEl.dataset.mounted = '1';
-      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      const lowPower = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
-      if (coarse) return;
       mod.mountGhostCursor(mountEl, {
-        color: '#d8d8d8', size: 68, trailLength: 46, inertia: 0.48,
-        turbulence: 0.45, drift: 0.22, bloomStrength: 0.45,
-        grainIntensity: 0.04, edgeIntensity: 0.18, zIndex: 1,
-        maxDevicePixelRatio: lowPower ? 1 : 1.25
+        color: '#d8d8d8', size: 60, trailLength: 36, inertia: 0.5,
+        turbulence: 0.35, drift: 0.18, bloomStrength: 0.35,
+        grainIntensity: 0.03, edgeIntensity: 0.14, zIndex: 1,
+        maxDevicePixelRatio: 1
       });
       window.__nlMountGhost = () => {}; // already mounted globally
     } catch (e) { /* no-op */ }
@@ -205,7 +206,7 @@
 
   // page transition
   const pt = document.createElement('script');
-  pt.src = base + 'assets/page-transition.js?v=12';
+  pt.src = base + 'assets/page-transition.js?v=13';
   pt.defer = true;
   document.body.appendChild(pt);
 

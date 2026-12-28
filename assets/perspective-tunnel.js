@@ -14,7 +14,8 @@ export function mountPerspectiveTunnel(container, opts = {}) {
     { src: u('1601993957728-1e56ab70c5a8'), title: 'Ascent', place: 'Build' },
     { src: u('1549791084-5f78368b208b'), title: 'Plane & Sky', place: 'Future' }
   ];
-  const panels = opts.panels || DEFAULTS;
+  const lowPower = !!opts.lowPower || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  const panels = (opts.panels || (lowPower ? DEFAULTS.filter((_,i)=> i % 2 === 0 || i < 2).slice(0,7) : DEFAULTS));
   const speed = opts.speed ?? 1;
   const FAR = 3000;
   const NEAR = 620;
@@ -62,6 +63,7 @@ export function mountPerspectiveTunnel(container, opts = {}) {
   });
 
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   const n = panels.length;
   const span = FAR + NEAR;
   const gap = span / n;
@@ -71,17 +73,26 @@ export function mountPerspectiveTunnel(container, opts = {}) {
   const ro = new ResizeObserver(size); ro.observe(root);
 
   const cam = { x:0, y:0, tx:0, ty:0 };
-  const onMove = (e) => { const r = root.getBoundingClientRect(); cam.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; cam.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; };
+  const onMove = (e) => { if (lowPower || coarse) return; const r = root.getBoundingClientRect(); cam.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; cam.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; };
   let vel = 0;
   const onWheel = (e) => { vel = Math.max(-6, Math.min(6, vel + e.deltaY * 0.004)); };
-  root.addEventListener('pointermove', onMove);
+  root.addEventListener('pointermove', onMove, { passive: true });
   root.addEventListener('wheel', onWheel, { passive: true });
 
   let offset = gap * 0.5;
   let last = performance.now();
   let shown = -1;
   let raf = 0;
+  let visible = true;
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => { visible = !!(entries[0] && entries[0].isIntersecting); if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: 0.05 }) : null;
+  if (io) io.observe(root);
+  const minFrame = lowPower ? 1000 / 30 : 0;
+  let lastDraw = 0;
   const frame = (now) => {
+    if (!visible) { raf = 0; return; }
+    raf = requestAnimationFrame(frame);
+    if (minFrame && (now - lastDraw) < minFrame) return;
+    lastDraw = now;
     const dt = Math.min(50, now - last); last = now;
     vel *= 0.94;
     if (!still) offset += (0.11 * speed + vel) * dt;
@@ -103,9 +114,8 @@ export function mountPerspectiveTunnel(container, opts = {}) {
       if (caption) caption.textContent = `${panels[nearest].title} — ${panels[nearest].place}`;
       if (counter) counter.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
     }
-    raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
 
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); root.removeEventListener('pointermove', onMove); root.removeEventListener('wheel', onWheel); };
+  return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); ro.disconnect(); root.removeEventListener('pointermove', onMove); root.removeEventListener('wheel', onWheel); };
 }

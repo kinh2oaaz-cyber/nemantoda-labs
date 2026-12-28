@@ -37,7 +37,7 @@
             <p class="sig-label" id="signature-label">Signed by Pen</p>
             <div class="signature-write-area" id="signature-write-area" style="position:relative;">
               <svg id="sig" class="sig-svg" viewBox="-10 -12 640 100" aria-label="Nemantoda Labs signature" role="img"></svg>
-              <svg id="pen" class="sig-pen" viewBox="0 0 24 120" width="18" height="90" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:60;transform:translate(-200px,-200px)">
+              <svg id="sig-pen" class="sig-pen" viewBox="0 0 24 120" width="18" height="90" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:60;transform:translate(-200px,-200px)">
                 <g transform="rotate(18 12 60)">
                   <rect x="8" y="10" width="8" height="58" rx="2" fill="#f3f3f3"/>
                   <rect x="8" y="58" width="8" height="16" rx="1.5" fill="#d8d8d8"/>
@@ -150,54 +150,56 @@
 
     <script type="module">
       const base = './';
-      window.__nlCleanups = window.__nlCleanups || [];
-      const addCleanup = (fn) => { if (typeof fn === 'function') window.__nlCleanups.push(fn); };
+      const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Tunnel hero
-      try {
-        const m = await import(base + 'assets/perspective-tunnel.js?v=6');
-        if (typeof window.__nlCleanupTunnel === 'function') { try { window.__nlCleanupTunnel(); } catch(e){} }
-        window.__nlCleanupTunnel = m.mountPerspectiveTunnel(document.getElementById('tunnel-mount'), {
-          eyebrow: 'A TECH CORP. · NEMANTODA LABS',
-          title: "Building What's Next,<br><span class='pth-title-muted'>Together.</span>",
-          description: 'We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
-          ctaHref: 'work/',
-          ctaLabel: 'Explore Our Work',
-          secondaryHref: 'about/',
-          secondaryLabel: 'Discover Nemantoda Labs'
-        });
-      } catch(e) {}
+      const mountTunnel = async () => {
+        const el = document.getElementById('tunnel-mount');
+        if (!el || el.dataset.mounted === '1') return;
+        try {
+          const m = await import(base + 'assets/perspective-tunnel.js?v=7');
+          if (!document.getElementById('tunnel-mount')) return;
+          if (typeof window.__nlCleanupTunnel === 'function') { try { window.__nlCleanupTunnel(); } catch(e){} }
+          el.dataset.mounted = '1';
+          window.__nlCleanupTunnel = m.mountPerspectiveTunnel(el, {
+            eyebrow: 'A TECH CORP. - NEMANTODA LABS',
+            title: "Building What's Next,<br><span class='pth-title-muted'>Together.</span>",
+            description: 'We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
+            ctaHref: 'work/',
+            ctaLabel: 'Explore Our Work',
+            secondaryHref: 'about/',
+            secondaryLabel: 'Discover Nemantoda Labs',
+            lowPower
+          });
+        } catch(e) {}
+      };
 
-      // Electric logo above hero eyebrow
-      try {
-        const el = await import(base + 'assets/electric-logo.js?v=1');
+      const mountElectricLogo = async () => {
         const logoMount = document.getElementById('pth-electric-logo');
-        if (logoMount && el.mountElectricLogo) {
+        if (!logoMount || logoMount.dataset.mounted === '1') return;
+        try {
+          const el = await import(base + 'assets/electric-logo.js?v=1');
+          if (!document.getElementById('pth-electric-logo') || !el.mountElectricLogo) return;
           if (typeof window.__nlCleanupElectricLogo === 'function') { try { window.__nlCleanupElectricLogo(); } catch(e){} }
+          logoMount.dataset.mounted = '1';
           window.__nlCleanupElectricLogo = await el.mountElectricLogo(logoMount, {
             src: base + 'assets/brand/nemantoda-labs-logo.png',
-            color: '#f2f2f2',
-            glowColor: '#9a9a9a',
-            scale: 0.72,
-            strands: 4,
-            bend: 0.6,
-            crackle: 1.4,
-            arcs: 1,
-            speed: 2.2,
-            intensity: 0.65,
-            glow: 0.45,
-            interactive: true
+            color: '#f2f2f2', glowColor: '#9a9a9a', scale: 0.72, strands: lowPower ? 2 : 4,
+            bend: 0.6, crackle: lowPower ? 0.8 : 1.4, arcs: lowPower ? 0 : 1, speed: lowPower ? 1.4 : 2.2,
+            intensity: lowPower ? 0.45 : 0.65, glow: lowPower ? 0.3 : 0.45, interactive: !coarse && !lowPower
           });
-        }
-      } catch(e) {}
+        } catch(e) {}
+      };
 
-      // Orbit images (moments, below lanyard)
-      try {
-        const orbit = await import(base + 'assets/orbit-images.js?v=6');
-        const mountOrbit = () => {
-          const el = document.getElementById('moments-orbit-mount');
-          if (!el || !orbit.mountOrbitImages) return;
+      const mountOrbit = async () => {
+        const el = document.getElementById('moments-orbit-mount');
+        if (!el || el.dataset.mounted === '1') return;
+        try {
+          const orbit = await import(base + 'assets/orbit-images.js?v=6');
+          if (!document.getElementById('moments-orbit-mount') || !orbit.mountOrbitImages) return;
           if (typeof window.__nlCleanupOrbit === 'function') { try { window.__nlCleanupOrbit(); } catch(e){} }
+          el.dataset.mounted = '1';
           window.__nlCleanupOrbit = orbit.mountOrbitImages(el, {
             images: [
               'https://picsum.photos/300/300?grayscale&random=1',
@@ -207,55 +209,49 @@
               'https://picsum.photos/300/300?grayscale&random=5',
               'https://picsum.photos/300/300?grayscale&random=6'
             ],
-            shape: 'ellipse',
-            radiusX: 340,
-            radiusY: 80,
-            rotation: -8,
-            duration: 30,
-            itemSize: 90,
-            depth: 0.6,
-            showPath: true,
-            pathColor: 'rgba(255,255,255,0.28)',
-            centerContent: '<h2 class="orbit-moments-title">Moments</h2>'
+            shape: 'ellipse', radiusX: 340, radiusY: 80, rotation: -8,
+            duration: lowPower ? 45 : 30, itemSize: 90, depth: 0.6, showPath: true,
+            pathColor: 'rgba(255,255,255,0.28)', centerContent: '<h2 class="orbit-moments-title">Moments</h2>'
           });
-        };
-        mountOrbit();
-        window.__nlMountOrbit = mountOrbit;
-      } catch(e) {}
+        } catch(e) {}
+      };
 
-      // Lanyard
-      try {
-        const mod = await import(base + 'assets/lanyard.js?v=6');
-        const mount = () => {
-          const el = document.getElementById('hero-lanyard');
-          if (!el || el.dataset.mounted === '1' || !mod.mountLanyard) return;
+      const mountLanyardFn = async () => {
+        const el = document.getElementById('hero-lanyard');
+        if (!el || el.dataset.mounted === '1') return;
+        if (coarse || lowPower || reduce) { el.style.minHeight = '420px'; return; }
+        try {
+          const mod = await import(base + 'assets/lanyard.js?v=6');
+          if (!document.getElementById('hero-lanyard') || !mod.mountLanyard) return;
           el.dataset.mounted = '1';
           if (typeof window.__nlCleanupLanyard === 'function') { try { window.__nlCleanupLanyard(); } catch(e){} }
           const res = mod.mountLanyard(el, {
             frontImage: base + 'assets/work/dreamy-cloud-laptop.png',
             backImage: base + 'assets/work/dreamy-cloud-laptop.png',
-            cardColor: '#f7f7f7',
-            orientation: 'portrait',
-            finish: 'glossy',
-            size: 0.62,
-            anchor: 'center',
-            strapLength: 0.45,
-            strapColor: '#222',
-            metal: 'silver'
+            cardColor: '#f7f7f7', orientation: 'portrait', finish: 'glossy',
+            size: 0.62, anchor: 'center', strapLength: 0.45, strapColor: '#222', metal: 'silver'
           });
           window.__nlCleanupLanyard = res && typeof res.destroy === 'function' ? () => res.destroy() : (typeof res === 'function' ? res : null);
-        };
-        mount();
-        window.__nlMountLanyard = mount;
-      } catch(e) {}
+        } catch(e) {}
+      };
+
+      window.__nlMountTunnel = mountTunnel;
+      window.__nlMountElectricLogo = mountElectricLogo;
+      window.__nlMountOrbit = mountOrbit;
+      window.__nlMountLanyard = mountLanyardFn;
+
+      await mountTunnel();
+      await mountElectricLogo();
+      await mountOrbit();
+      await mountLanyardFn();
     </script>
   </main>
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/site-shell.js?v=14"></script>
-  <script src="script.js?v=11"></script>
-  <script src="./assets/cms-loader.js" defer></script>
+  <script src="assets/site-shell.js?v=15"></script>
+  <script src="script.js?v=12"></script>
+  <script src="./assets/cms-loader.js?v=2" defer></script>
 </body>
 </html>
 

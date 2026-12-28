@@ -98,10 +98,12 @@
       });
 
       // cleanup previous page-mounted components before swap-in scripts
+      try { if (window.__nlEndIntro) window.__nlEndIntro(); } catch(e) {}
       ['__nlCleanupTunnel','__nlCleanupOrbit','__nlCleanupLanyard','__nlCleanupElectricLogo'].forEach((k) => {
         try { const fn = window[k]; if (typeof fn === 'function') fn(); } catch (e) {}
         window[k] = null;
       });
+      ['__nlMountTunnel','__nlMountOrbit','__nlMountLanyard','__nlMountElectricLogo','__nlMountHeroAscii'].forEach((k) => { window[k] = null; });
 
       // update URL before running page scripts so relative imports/paths resolve correctly
       if (push) history.pushState({ url: url.href }, '', url.href);
@@ -113,8 +115,8 @@
         const src = s.getAttribute('src') || '';
         const txt = s.textContent || '';
         if (src.includes('site-shell.js') || src.includes('page-transition.js')) return false;
-        if (src.endsWith('script.js')) return false;
-        return !!src || txt.includes('mountRotaryDial') || txt.includes('mountCircularCarousel') || txt.includes('mountLanyard') || txt.includes('mountHeroAscii') || txt.includes('mountPerspectiveTunnel') || txt.includes('mountOrbitImages') || txt.includes('mountGhostCursor') || txt.includes('mountScrollStepFeatures') || txt.includes('mountFolder');
+        if (src.endsWith('script.js') || src.endsWith('cms-loader.js')) return false;
+        return !!src || txt.includes('mountRotaryDial') || txt.includes('mountCircularCarousel') || txt.includes('mountLanyard') || txt.includes('mountHeroAscii') || txt.includes('mountPerspectiveTunnel') || txt.includes('mountOrbitImages') || txt.includes('mountGhostCursor') || txt.includes('mountScrollStepFeatures') || txt.includes('mountFolder') || txt.includes('__nlMount');
       });
       for (const s of scripts) {
         const ns = document.createElement('script');
@@ -125,6 +127,10 @@
       }
 
       if (window.__nlInitPage) window.__nlInitPage();
+      try { if (window.__nlApplyCms) window.__nlApplyCms(); } catch(e) {}
+      // module scripts mount async; run init again after they settle
+      setTimeout(() => { try { if (window.__nlInitPage) window.__nlInitPage(); } catch(e) {} }, 60);
+      setTimeout(() => { try { if (window.__nlInitPage) window.__nlInitPage(); } catch(e) {} }, 350);
 
       await reveal();
     } catch (err) {
