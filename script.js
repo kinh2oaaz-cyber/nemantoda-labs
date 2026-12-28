@@ -117,8 +117,9 @@ function renderWorkCards(grid, empty, items){
   valid.forEach((p) => {
     const card = document.createElement('article');
     card.className = 'work-card reveal visible';
-    const imgHtml = p.image
-      ? `<div class="work-card-media"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} preview" loading="lazy"></div>`
+    const imgUrl = safeUrl(p.image);
+    const imgHtml = imgUrl
+      ? `<div class="work-card-media"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title)} preview" loading="lazy"></div>`
       : `<div class="work-card-media"><div class="work-card-placeholder"><span>Project preview</span></div></div>`;
     const status = p.status ? `<span class="work-card-status">${escapeHtml(p.status)}</span>` : '';
     const linkUrl = safeUrl(p.liveUrl) || safeUrl(p.caseStudyUrl);
