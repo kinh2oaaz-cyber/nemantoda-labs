@@ -19,8 +19,13 @@
       } catch {}
     }));
 
-    const setText = (sel, val) => { if (!val) return; document.querySelectorAll(sel).forEach(el => { el.textContent = val; }); };
-    const setHref = (sel, val) => { if (!val) return; document.querySelectorAll(sel).forEach(el => { el.setAttribute('href', val); }); };
+    const safeUrl = (v, allowMailto=false) => {
+      const s = String(v||'').trim(); if(!s) return '';
+      try { const u = new URL(s, location.origin); if(u.protocol==='https:'||u.protocol==='http:'||(allowMailto&&u.protocol==='mailto:')) return u.toString(); } catch {}
+      return '';
+    };
+    const setText = (sel, val) => { if (!val) return; document.querySelectorAll(sel).forEach(el => { el.textContent = String(val); }); };
+    const setHref = (sel, val, allowMailto=false) => { const u = safeUrl(val, allowMailto); if (!u) return; document.querySelectorAll(sel).forEach(el => { el.setAttribute('href', u); }); };
 
     if (out.brand) {
       const b = out.brand;
@@ -29,7 +34,7 @@
       setText('[data-brand-location]', b.location);
       setText('[data-brand-email]', b.email);
       if (b.email) {
-        setHref('a[href^="mailto:"]', `mailto:${b.email}`);
+        setHref('a[href^="mailto:"]', `mailto:${String(b.email).trim()}`, true);
         document.querySelectorAll('a, p, span, li, div').forEach(el => {
           if (el.children.length) return;
           const t = (el.textContent || '').trim();
@@ -83,7 +88,7 @@
       const ps = document.querySelectorAll('main p');
       if (j.body && ps[0]) ps[0].textContent = j.body;
       if (j.note && ps[1]) ps[1].textContent = j.note;
-      if (j.email) setHref('a[href^="mailto:"]', `mailto:${j.email}`);
+      if (j.email) setHref('a[href^="mailto:"]', `mailto:${String(j.email).trim()}`, true);
     }
 
     // services
@@ -126,14 +131,14 @@
         const pd = await rp.json();
         if (pd && Array.isArray(pd.items)) {
           const mapped = pd.items.map((p) => ({
-            title: p.title || p.name,
-            description: p.short || p.about || '',
-            summary: p.short || p.about || '',
-            image: p.image_url || '',
-            status: p.stage || p.status || '',
-            category: (p.tags || '').toLowerCase().includes('research') ? 'rnd' : (p.tags || '').toLowerCase().includes('experiment') ? 'experiment' : (p.tags || '').toLowerCase().includes('client') ? 'client' : 'product',
-            technologies: (p.tags || '').split(',').map(s=>s.trim()).filter(Boolean),
-            liveUrl: p.link_url || '',
+            title: String(p.title || p.name || '').slice(0,200),
+            description: String(p.short || p.about || '').slice(0,500),
+            summary: String(p.short || p.about || '').slice(0,500),
+            image: safeUrl(p.image_url),
+            status: String(p.stage || p.status || '').slice(0,60),
+            category: (String(p.tags || '')).toLowerCase().includes('research') ? 'rnd' : (String(p.tags || '')).toLowerCase().includes('experiment') ? 'experiment' : (String(p.tags || '')).toLowerCase().includes('client') ? 'client' : 'product',
+            technologies: String(p.tags || '').split(',').map(s=>s.trim()).filter(Boolean).slice(0,12),
+            liveUrl: safeUrl(p.link_url),
             caseStudyUrl: '',
             featured: Number(p.sort_order || 0) <= 1,
           }));
