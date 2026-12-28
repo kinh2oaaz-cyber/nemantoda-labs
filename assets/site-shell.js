@@ -75,7 +75,7 @@
             <img src="${base}assets/brand/nemantoda-labs-logo.png" alt="Nemantoda Labs" class="footer-logo" width="44" height="44">
             <span class="footer-name">NEMANTODA LABS</span>
           </div>
-          <p class="footer-descriptor">A Technology Company</p>
+          <p class="footer-descriptor">A Tech Corp. · Builders of Technology.</p>
           <p class="footer-tagline">We Build What We Use. We Share What We Build.</p>
           <div class="footer-brand-mark">
             <img src="${base}assets/brand/nemantoda-mark-2.png" alt="" aria-hidden="true" loading="lazy">
@@ -95,9 +95,9 @@
           <div class="footer-col">
             <p class="footer-heading">Connect</p>
             <ul class="footer-links">
-              <li><span id="footer-email" class="footer-placeholder">[ADD_PUBLIC_COMPANY_EMAIL]</span></li>
-              <li><span id="footer-linkedin" class="footer-placeholder">[ADD_LINKEDIN_COMPANY_URL]</span></li>
-              <li><span id="footer-instagram" class="footer-placeholder">[ADD_INSTAGRAM_PROFILE_URL]</span></li>
+              <li><span id="footer-email"><a href="mailto:nemantodalabs@gmail.com">nemantodalabs@gmail.com</a></span></li>
+              <li><span id="footer-linkedin"><a href="https://www.linkedin.com/in/nemantoda-labs-86500b459/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></li>
+              <li><span id="footer-instagram"><a href="https://www.instagram.com/nemantodalabs" target="_blank" rel="noopener noreferrer">Instagram</a></span></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -105,7 +105,7 @@
             <ul class="footer-links">
               <li><span class="footer-muted">Black &amp; White</span></li>
               <li><span class="footer-muted">Designed &amp; engineered with care</span></li>
-              <li><span class="footer-muted">India / Remote</span></li>
+              <li><span class="footer-muted">Online-based</span></li>
             </ul>
           </div>
         </div>

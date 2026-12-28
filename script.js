@@ -6,16 +6,17 @@
  */
 const BRAND = {
   name: "NEMANTODA LABS",
-  descriptor: "A TECHNOLOGY COMPANY",
+  descriptor: "A Tech Corp.",
+  positioning: "Builders of Technology.",
   tagline: "We Build What We Use. We Share What We Build.",
   headline: "Building What's Next, Together.",
   subheadline: "We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.",
-  email: "[ADD_PUBLIC_COMPANY_EMAIL]", // e.g. "hello@nemantodalabs.com"
-  phone: "[OPTIONAL_PUBLIC_PHONE]",
-  location: "[OPTIONAL_CITY_AND_COUNTRY]",
+  email: "nemantodalabs@gmail.com",
+  phone: "",
+  location: "Online-based",
   website: "[ADD_OFFICIAL_DOMAIN]",
-  linkedin: "[ADD_LINKEDIN_COMPANY_URL]",  // e.g. "https://www.linkedin.com/company/nemantoda-labs"
-  instagram: "[ADD_INSTAGRAM_PROFILE_URL]", // e.g. "https://www.instagram.com/nemantodalabs"
+  linkedin: "https://www.linkedin.com/in/nemantoda-labs-86500b459/",
+  instagram: "https://www.instagram.com/nemantodalabs",
   logo: "assets/brand/nemantoda-labs-logo.png", // Default: Photos/1.png copy. Swap with official logo.
   inkColor: "#2166D5"
 };
@@ -24,7 +25,7 @@ const BRAND = {
 const SERVICES = [
   { icon: "web",      name: "Websites & Digital Experiences", description: "Modern company websites, landing pages, and content-led experiences that make a clear, confident impression." },
   { icon: "app",      name: "Web Applications",               description: "Dashboards, portals, and browser-based products built around real workflows and practical needs." },
-  { icon: "mobile",   name: "Mobile Applications",            description: "Mobile products for Android, iOS, and cross-platform needs, designed to feel natural in hand." },
+  { icon: "mobile",   name: "Mobile Applications",            description: "A future development direction. Mobile products for Android, iOS, and cross-platform needs — coming later." },
   { icon: "software", name: "Custom Software",                description: "Software shaped around specific operational or business needs when off-the-shelf tools fall short." },
   { icon: "ai",       name: "AI & Automation",                description: "Practical AI integrations and workflow automation that save time and support better decisions." },
   { icon: "design",   name: "Product Design & UI/UX",         description: "User flows, interface systems, prototypes, and product experiences that bring clarity to complex ideas." }
@@ -203,7 +204,7 @@ function applyBrand() {
 
   const location = !isPlaceholder(BRAND.location) ? BRAND.location : null;
   const detailLocation = $("#detail-location");
-  if (detailLocation) detailLocation.textContent = location || "[OPTIONAL_CITY_AND_COUNTRY]";
+  if (detailLocation) detailLocation.textContent = location || "Online-based";
 
   const linkedin = safeUrl(BRAND.linkedin);
   const instagram = safeUrl(BRAND.instagram);
