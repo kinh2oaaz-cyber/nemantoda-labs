@@ -87,7 +87,9 @@ export function mountPerspectiveTunnel(container, opts = {}) {
   let visible = true;
   const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => { visible = !!(entries[0] && entries[0].isIntersecting); if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: 0.05 }) : null;
   if (io) io.observe(root);
-  const minFrame = lowPower ? 1000 / 24 : 1000 / 30;
+  const highEnd = (navigator.hardwareConcurrency || 0) >= 8 && (navigator.deviceMemory || 0) >= 8;
+  // Low-end: 30fps. Normal: 60fps. High-end: native refresh (60/75/120).
+  const minFrame = lowPower ? (1000 / 30) : (highEnd ? 0 : (1000 / 60));
   let lastDraw = 0;
   const frame = (now) => {
     if (!visible) { raf = 0; return; }
