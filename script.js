@@ -539,6 +539,12 @@ function initPenUnderlines(){
 }
 
 function init() {
+  if (window.__CMS__ && window.__CMS__.services && Array.isArray(window.__CMS__.services.items)) {
+    const items = window.__CMS__.services.items.map(it => ({ name: it.name, description: it.description || '', icon: (it.name||'').toLowerCase().includes('cloud')?'cloud':(it.name||'').toLowerCase().includes('mobile')?'mobile':(it.name||'').toLowerCase().includes('auto')?'automation':(it.name||'').toLowerCase().includes('soft')?'software':'web', status: it.status==='coming_later'?'soon':'active', featured: it.status!=='coming_later' }));
+    SERVICES.splice(0, SERVICES.length, ...items);
+  }
+  window.SERVICES = SERVICES;
+  window.renderServices = renderServices;
   renderServices();
   renderProjects();
   applyBrand();
@@ -702,7 +708,7 @@ else init();
 
 window.__nlInitPage = function(){
   try{ renderServices(); }catch(e){}
-  try{ renderProjects(); }catch(e){}
+  try{ window.PROJECTS = PROJECTS; window.renderProjects = renderProjects; renderProjects(); }catch(e){}
   try{ initReveal(); }catch(e){}
   try{ applyBrand(); }catch(e){}
   try{ if (window.__nlMountHeroAscii) window.__nlMountHeroAscii(); }catch(e){}
