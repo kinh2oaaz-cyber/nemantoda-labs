@@ -1,0 +1,23 @@
+﻿{
+  "note": "SVG fallback props (Higgsfield unavailable). Coordinates are in source SVG viewBox pixels.",
+  "pen": {
+    "file": "pen.svg",
+    "viewBox": { "width": 720, "height": 180 },
+    "nibTip": { "x": 18, "y": 90 },
+    "longAxisAngleDeg": 180,
+    "angleNote": "180deg = nib points left (toward decreasing x) in the source asset. Rotate around nib tip in JS."
+  },
+  "bottle": {
+    "file": "bottle.svg",
+    "viewBox": { "width": 260, "height": 280 },
+    "mouthEllipse": { "cx": 130, "cy": 62, "rx": 46, "ry": 12 }
+  },
+  "cap": {
+    "file": "cap.svg",
+    "viewBox": { "width": 420, "height": 140 }
+  },
+  "seal": {
+    "file": "seal.svg",
+    "viewBox": { "width": 220, "height": 220 }
+  }
+}

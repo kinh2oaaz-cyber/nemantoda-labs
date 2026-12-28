@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nemantoda Labs — Prop Contact Sheet (SVG fallback)</title>
+  <style>
+    body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #1a1d22; color: #f3f1ec; padding: 24px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p { margin: 0 0 20px; color: #b8bcc4; line-height: 1.5; max-width: 900px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: #23272f; border: 1px solid #3a3f48; border-radius: 10px; overflow: hidden; }
+    .label { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #3a3f48; display:flex; justify-content:space-between; gap:12px; }
+    .label strong { color: #fff; }
+    .label span { color: #9aa1ab; }
+    .checker {
+      position: relative; min-height: 260px; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background-color: #8a8f96;
+      background-image:
+        linear-gradient(45deg, #7b8087 25%, transparent 25%),
+        linear-gradient(-45deg, #7b8087 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #7b8087 75%),
+        linear-gradient(-45deg, transparent 75%, #7b8087 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .checker img { max-width: 100%; height: auto; display: block; position: relative; z-index: 1; }
+    .pen-wrap { position: relative; width: min(100%, 720px); }
+    .pen-wrap img { width: 100%; height: auto; display:block; }
+    /* nib tip at (18,90) in 720x180 viewBox */
+    .nib-cross { position: absolute; left: calc((18 / 720) * 100%); top: calc((90 / 180) * 100%); width: 0; height: 0; z-index: 5; }
+    .nib-cross::before, .nib-cross::after { content: ""; position: absolute; background: #ff2d2d; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(255,255,255,.9); }
+    .nib-cross::before { width: 28px; height: 2px; }
+    .nib-cross::after { width: 2px; height: 28px; }
+    .nib-label { position: absolute; left: calc((18 / 720) * 100% + 12px); top: calc((90 / 180) * 100% - 24px); color: #ff2d2d; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.92); padding: 2px 5px; border-radius: 3px; white-space: nowrap; z-index: 6; }
+    .bottle-wrap { position: relative; width: min(100%, 260px); }
+    .bottle-wrap img { width: 100%; height: auto; display:block; }
+    /* bottle mouth ellipse cx=130 cy=62 rx=46 ry=12 in 260x280 */
+    .mouth-ellipse { position: absolute; left: calc((130 - 46) / 260 * 100%); top: calc((62 - 12) / 280 * 100%); width: calc((92 / 260) * 100%); height: calc((24 / 280) * 100%); border: 2px solid #ff2d2d; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 0 1px rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.9); z-index: 5; }
+    .mouth-label { position: absolute; left: 58%; top: 10%; color: #ff2d2d; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.92); padding: 2px 5px; border-radius: 3px; white-space: nowrap; z-index: 6; }
+    .note { margin-top: 20px; padding: 14px 16px; background: #23272f; border: 1px solid #3a3f48; border-radius: 10px; color: #cfd5dd; font-size: 13px; line-height: 1.6; }
+    code { color: #f3d9a6; }
+  </style>
+</head>
+<body>
+  <h1>Nemantoda Labs — Fountain Pen Prop Contact Sheet</h1>
+  <p><strong>SVG fallback.</strong> Higgsfield MCP connector was not available, so no Higgsfield generation/background-removal credits were used. These are original vector prop illustrations (not photorealistic cut-outs), created to keep the pen-and-ink storytelling concept functional and polished.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="label"><strong>pen.svg</strong><span>720×180 · nib tip marked</span></div>
+      <div class="checker">
+        <div class="pen-wrap">
+          <img src="pen.svg" alt="Fountain pen prop">
+          <div class="nib-cross" aria-hidden="true"></div>
+          <div class="nib-label">nib tip (18, 90)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label"><strong>cap.svg</strong><span>420×140</span></div>
+      <div class="checker">
+        <img src="cap.svg" alt="Pen cap prop" style="width:min(100%,420px);">
+      </div>
+    </div>
+    <div class="card">
+      <div class="label"><strong>bottle.svg</strong><span>260×280 · mouth ellipse marked</span></div>
+      <div class="checker">
+        <div class="bottle-wrap">
+          <img src="bottle.svg" alt="Ink bottle prop">
+          <div class="mouth-ellipse" aria-hidden="true"></div>
+          <div class="mouth-label">mouth (130,62,46,12)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label"><strong>seal.svg</strong><span>220×220</span></div>
+      <div class="checker">
+        <img src="seal.svg" alt="Wax seal prop" style="width:min(100%,220px);">
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Anchor points (source SVG pixels):</strong> pen nib tip <code>(18, 90)</code>, pen long-axis angle <code>180°</code> (nib points left). Bottle mouth ellipse <code>(cx:130, cy:62, rx:46, ry:12)</code>. Saved in <code>points.json</code>.
+  </div>
+</body>
+</html>

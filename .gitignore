@@ -1,0 +1,12 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# local/temp
+.vscode/
+.idea/
+
+_patch*.py
+styles.before-bw.css

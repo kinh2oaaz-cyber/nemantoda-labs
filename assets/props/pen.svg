@@ -1,0 +1,120 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180">
+  <defs>
+    <linearGradient id="body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a4d66"/>
+      <stop offset="18%" stop-color="#1f314a"/>
+      <stop offset="45%" stop-color="#16263c"/>
+      <stop offset="55%" stop-color="#121f33"/>
+      <stop offset="82%" stop-color="#22344d"/>
+      <stop offset="100%" stop-color="#0f1a2b"/>
+    </linearGradient>
+    <linearGradient id="bodySheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3d98a"/>
+      <stop offset="20%" stop-color="#d7b45a"/>
+      <stop offset="45%" stop-color="#b88a3a"/>
+      <stop offset="55%" stop-color="#a9772f"/>
+      <stop offset="80%" stop-color="#d9b86a"/>
+      <stop offset="100%" stop-color="#8f6224"/>
+    </linearGradient>
+    <linearGradient id="goldH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff2b8" stop-opacity=".55"/>
+      <stop offset="50%" stop-color="#fff2b8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a531d" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="nib" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f7f5"/>
+      <stop offset="15%" stop-color="#d9dadd"/>
+      <stop offset="35%" stop-color="#bfc3c9"/>
+      <stop offset="50%" stop-color="#aeb4bc"/>
+      <stop offset="65%" stop-color="#cfd3d8"/>
+      <stop offset="85%" stop-color="#eef0f2"/>
+      <stop offset="100%" stop-color="#b8bcc2"/>
+    </linearGradient>
+    <linearGradient id="nibDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a8f96"/>
+      <stop offset="100%" stop-color="#d8dbdf"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c3f59"/>
+      <stop offset="30%" stop-color="#18283f"/>
+      <stop offset="50%" stop-color="#121f33"/>
+      <stop offset="70%" stop-color="#1b2b42"/>
+      <stop offset="100%" stop-color="#101a2a"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-20%" width="110%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#000" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <!-- Barrel end finial -->
+    <path d="M690 72 C706 72 714 80 714 90 C714 100 706 108 690 108 L660 110 L660 70 Z" fill="url(#gold)"/>
+    <path d="M690 72 C706 72 714 80 714 90 C714 100 706 108 690 108 L660 110 L660 70 Z" fill="url(#goldH)"/>
+    <ellipse cx="700" cy="84" rx="4" ry="10" fill="#fff6cf" opacity=".35"/>
+    <!-- Barrel -->
+    <path d="M660 68 L330 64 L330 116 L660 112 Z" fill="url(#body)"/>
+    <path d="M660 68 L330 64 L330 116 L660 112 Z" fill="url(#bodySheen)"/>
+    <!-- Subtle lacquer highlight -->
+    <path d="M345 72 C430 69 560 69 645 74" fill="none" stroke="#d9e6f7" stroke-width="2.5" stroke-linecap="round" opacity=".28"/>
+    <path d="M350 108 C450 111 560 110 645 105" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity=".18"/>
+    <!-- Center band -->
+    <rect x="322" y="62" width="22" height="56" rx="2" fill="url(#gold)"/>
+    <rect x="322" y="62" width="22" height="56" rx="2" fill="url(#goldH)"/>
+    <rect x="326" y="64" width="2.5" height="52" rx="1" fill="#fff2c2" opacity=".45"/>
+    <rect x="338" y="64" width="2" height="52" rx="1" fill="#7a5520" opacity=".25"/>
+    <!-- Grip section -->
+    <path d="M322 66 L210 70 L196 76 L196 104 L210 110 L322 114 Z" fill="url(#grip)"/>
+    <!-- Grip threads / texture -->
+    <g opacity=".35" stroke="#9fb2c9" stroke-width="1">
+      <path d="M304 70 L300 110"/><path d="M292 70 L288 110"/><path d="M280 70 L276 110"/>
+      <path d="M268 71 L264 109"/><path d="M256 71 L252 109"/><path d="M244 72 L240 108"/>
+      <path d="M232 72 L228 108"/><path d="M220 73 L216 107"/>
+    </g>
+    <g opacity=".18" stroke="#000" stroke-width="1">
+      <path d="M307 70 L303 110"/><path d="M295 70 L291 110"/><path d="M283 70 L279 110"/>
+      <path d="M271 71 L267 109"/><path d="M259 71 L255 109"/><path d="M247 72 L243 108"/>
+      <path d="M235 72 L231 108"/><path d="M223 73 L219 107"/>
+    </g>
+    <!-- Thread ring -->
+    <rect x="196" y="74" width="12" height="32" rx="2" fill="url(#gold)"/>
+    <rect x="196" y="74" width="12" height="32" rx="2" fill="url(#goldH)"/>
+    <!-- Nib housing / section -->
+    <path d="M196 76 L132 80 L118 86 L118 94 L132 100 L196 104 Z" fill="#d7dadf"/>
+    <path d="M196 76 L132 80 L118 86 L118 94 L132 100 L196 104 Z" fill="url(#nib)"/>
+    <path d="M190 79 L136 83 L124 88 L124 92 L136 97 L190 101 Z" fill="none" stroke="#8e949c" stroke-width=".8" opacity=".45"/>
+    <!-- Nib -->
+    <path d="M122 86 L58 84 C42 84 30 86 18 90 C30 94 42 96 58 96 L122 94 C128 93 130 92 130 90 C130 88 128 87 122 86 Z" fill="url(#nib)"/>
+    <path d="M122 86 L58 84 C42 84 30 86 18 90 C30 94 42 96 58 96 L122 94 C128 93 130 92 130 90 C130 88 128 87 122 86 Z" fill="none" stroke="#9a9fa7" stroke-width="0.8"/>
+    <!-- Nib slit -->
+    <path d="M18 90 L108 90" stroke="#5f6670" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Breather hole -->
+    <ellipse cx="86" cy="90" rx="5.5" ry="3.2" fill="none" stroke="#7b828c" stroke-width="1"/>
+    <ellipse cx="86" cy="90" rx="3.5" ry="1.8" fill="none" stroke="#7b828c" stroke-width=".6"/>
+    <!-- Nib engraving lines -->
+    <path d="M104 86 C96 87 78 87 62 88" fill="none" stroke="#8f959d" stroke-width=".8"/>
+    <path d="M104 94 C96 93 78 93 62 92" fill="none" stroke="#8f959d" stroke-width=".8"/>
+    <path d="M112 87 L112 93" stroke="#aeb4bc" stroke-width=".8"/>
+    <!-- Tine shadow -->
+    <path d="M22 90.8 L82 91.2" stroke="#6f7680" stroke-width=".6" opacity=".55"/>
+    <!-- Feed -->
+    <path d="M126 91.5 L70 94 C56 94.5 40 93.5 28 91.5" fill="none" stroke="#2a2f36" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M122 92.5 L78 95" fill="none" stroke="#4a4f57" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <!-- Nib tip shine -->
+    <path d="M30 88.2 C45 87.2 70 86.8 95 86.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <!-- Clip -->
+    <path d="M620 64 L430 58 C418 58 412 60 412 66 C412 71 418 73 430 73 L618 76" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M620 64 L430 58 C418 58 412 60 412 66 C412 71 418 73 430 73 L618 76" fill="none" stroke="#fff1bf" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+    <path d="M640 62 L610 62 C604 62 600 66 602 74 L618 76 L646 74 Z" fill="url(#gold)"/>
+    <path d="M640 62 L610 62 C604 62 600 66 602 74 L618 76 L646 74 Z" fill="url(#goldH)"/>
+    <!-- Clip screw/detail -->
+    <circle cx="632" cy="69" r="3.2" fill="#f6e7a8" stroke="#9a6f2d" stroke-width=".8"/>
+    <circle cx="632" cy="69" r="1.2" fill="#b07d34"/>
+  </g>
+  <!-- anchor marker comment: nib tip at 18,90 -->
+</svg>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nemantoda Labs - A Technology Company</title>
+  <meta name="description" content="Nemantoda Labs is a technology company that builds software, applications and digital products designed to solve real problems.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/brand/nemantoda-labs-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="assets/orbit-images.css?v=6">
+  <link rel="stylesheet" href="./assets/folder.css?v=1" />
+  <link rel="stylesheet" href="./assets/scroll-step-features.css?v=1" />
+</head>
+<body>
+  <div id="site-nav-slot"></div>
+
+  <main id="main">
+    <!-- Tunnel Hero -->
+    <section id="tunnel-hero" aria-label="Hero">
+      <div id="tunnel-mount" style="height:100svh;min-height:640px;"></div>
+    </section>
+
+    <!-- Signature / Pen (kept) -->
+    <section class="home-intro section" id="signature-intro">
+      <div class="container split-2">
+        <div class="reveal">
+          <p class="section-index">01 / A note from the lab</p>
+          <h2 class="section-heading">Technology built with <span class="hero-title-accent">purpose.</span></h2>
+          <p class="body-text" style="margin-top:18px;">We are more than users of technology. We are builders of it.</p>
+        </div>
+        <div class="reveal">
+          <div class="signature-block" id="signature-block">
+            <p class="sig-label" id="signature-label">Signed in ink</p>
+            <div class="signature-write-area" id="signature-write-area">
+              <svg id="sig" class="sig-svg" viewBox="-10 -12 640 100" aria-label="Nemantoda Labs" role="img"></svg>
+            </div>
+            <div class="ink-controls">
+              <button class="ink-bottle-btn" id="ink-bottle-btn" type="button" aria-label="Change ink colour" title="Change ink colour" style="background:none;border:none;padding:0;cursor:pointer;">
+                <svg class="ink-bottle" viewBox="0 0 64 90" width="44" height="62" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bottleGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,0.05)"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="18" y="8" width="28" height="14" rx="3" fill="#d8d8d8"/>
+                  <rect x="14" y="20" width="36" height="8" rx="2" fill="#cfcfcf"/>
+                  <path d="M14 28 L14 72 Q14 82 24 82 L40 82 Q50 82 50 72 L50 28 Z" fill="url(#bottleGlass)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                  <path d="M18 40 L18 70 Q18 76 26 76 L38 76 Q46 76 46 70 L46 40 Z" fill="rgba(255,255,255,0.85)" class="ink-fill" id="ink-fill"/>
+                  <ellipse cx="24" cy="36" rx="3" ry="8" fill="rgba(255,255,255,0.35)"/>
+                </svg>
+              </button>
+              <span class="ink-hint" id="ink-hint">Change ink</span>
+              <span class="ink-pop" id="ink-pop">Ink changed</span>
+            </div>
+            <button class="skip-intro" id="skip-intro" type="button" style="display:none;">Skip intro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lanyard (kept) -->
+    <section class="lanyard-section" id="lanyard">
+      <div class="container lanyard-grid">
+        <div class="lanyard-copy reveal">
+          <p class="section-index">02 / The lab</p>
+          <h2 class="section-heading">Built by people who <span class="hero-title-accent">use what they make.</span></h2>
+          <p class="body-text" style="margin-top:20px;">At Nemantoda Labs, we explore ideas, engineer practical solutions and develop digital products with usability, quality and long-term value in mind.</p>
+          <p class="body-text" style="margin-top:16px;">We build for others, build for ourselves and share selected creations with the wider technology community.</p>
+        </div>
+        <div class="hero-lanyard-wrap" id="hero-lanyard-wrap">
+          <div class="lanyard-fallback" aria-hidden="true">
+            <img src="assets/work/dreamy-cloud-laptop.png" alt="" loading="eager" decoding="async" />
+          </div>
+          <div id="hero-lanyard" style="width:100%;height:100%;min-height:520px;"></div>
+          <div class="hero-lanyard-badge"><span class="dot" aria-hidden="true"></span><span>Recent project completed</span></div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="recent-project-slot" id="recent-project-details" aria-label="Recent project details (reserved)">
+          <!-- Reserved empty space for recent project details -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Orbit moments -->
+    <section class="section section-compact orbit-moments-section" id="moments-orbit">
+      <div class="container">
+        <div class="reveal">
+          <div id="moments-orbit-mount" class="moments-orbit-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services preview -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-index">03 / What we build</p>
+            <h2 class="section-heading">Practical services for modern technology.</h2>
+          </div>
+          <p class="section-header-note">Thoughtful design, practical engineering and purposeful development.</p>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+        <div style="margin-top:28px;" class="reveal"><a class="text-link" href="services/"><span>View all services</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- Work preview -->
+    <section class="section section-compact" id="work-preview">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-index">04 / Our work</p>
+            <h2 class="section-heading">Built to solve real problems.</h2>
+          </div>
+          <a class="text-link" href="work/">View all work</a>
+        </div>
+        <div class="reveal">
+          <p class="work-empty-title" style="margin-top:6px;">Our first case studies are taking shape.</p>
+          <p class="work-empty-text" style="margin-top:12px;max-width:680px;">We only show real work. As projects and products are completed, they'll appear here with honest status, details, and outcomes.</p>
+        </div>
+        <div class="work-grid" id="work-grid" style="margin-top:0"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="contact-cta">
+      <div class="container narrow" style="text-align:center;">
+        <p class="eyebrow reveal">05 / Let's talk</p>
+        <h2 class="section-heading reveal" style="margin:16px auto 0;">Have an idea? <span class="hero-title-accent">Let's build it.</span></h2>
+        <p class="body-text reveal" style="margin:18px auto 28px;max-width:620px;">Whether you're interested in a project, partnership, or collaboration, we're open to meaningful conversations.</p>
+        <a class="btn btn-primary reveal" href="contact/">Contact Us</a>
+      </div>
+    </section>
+
+    <script type="module">
+      const base = './';
+      // Tunnel hero
+      try {
+        const m = await import(base + 'assets/perspective-tunnel.js?v=6');
+        m.mountPerspectiveTunnel(document.getElementById('tunnel-mount'), {
+          eyebrow: 'A TECHNOLOGY COMPANY � NEMANTODA LABS',
+          title: "Building What's Next,<br><span class='pth-title-muted'>Together.</span>",
+          description: 'We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
+          ctaHref: 'work/',
+          ctaLabel: 'Explore Our Work',
+          secondaryHref: 'about/',
+          secondaryLabel: 'Discover Nemantoda Labs'
+        });
+      } catch(e) {}
+
+      // Orbit images (moments, below lanyard)
+      try {
+        const orbit = await import(base + 'assets/orbit-images.js?v=6');
+        const mountOrbit = () => {
+          const el = document.getElementById('moments-orbit-mount');
+          if (!el || !orbit.mountOrbitImages) return;
+          orbit.mountOrbitImages(el, {
+            images: [
+              'https://picsum.photos/300/300?grayscale&random=1',
+              'https://picsum.photos/300/300?grayscale&random=2',
+              'https://picsum.photos/300/300?grayscale&random=3',
+              'https://picsum.photos/300/300?grayscale&random=4',
+              'https://picsum.photos/300/300?grayscale&random=5',
+              'https://picsum.photos/300/300?grayscale&random=6'
+            ],
+            shape: 'ellipse',
+            radiusX: 340,
+            radiusY: 80,
+            rotation: -8,
+            duration: 30,
+            itemSize: 90,
+            depth: 0.6,
+            showPath: true,
+            pathColor: 'rgba(255,255,255,0.28)',
+            centerContent: '<h2 class="orbit-moments-title">Moments</h2>'
+          });
+        };
+        mountOrbit();
+        window.__nlMountOrbit = mountOrbit;
+      } catch(e) {}
+      // Lanyard
+      try {
+        const mod = await import(base + 'assets/lanyard.js?v=6');
+        const mount = () => {
+          const el = document.getElementById('hero-lanyard');
+          if (!el || el.dataset.mounted === '1' || !mod.mountLanyard) return;
+          el.dataset.mounted = '1';
+          mod.mountLanyard(el, {
+            frontImage: base + 'assets/work/dreamy-cloud-laptop.png',
+            backImage: base + 'assets/work/dreamy-cloud-laptop.png',
+            cardColor: '#f7f7f7',
+            orientation: 'portrait',
+            finish: 'glossy',
+            size: 0.62,
+            anchor: 'center',
+            strapLength: 0.45,
+            strapColor: '#222',
+            metal: 'silver'
+          });
+        };
+        mount();
+        window.__nlMountLanyard = mount;
+      } catch(e) {}
+    </script>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="assets/site-shell.js?v=11"></script>
+  <script src="script.js?v=10"></script>
+</body>
+</html>
+
+
+

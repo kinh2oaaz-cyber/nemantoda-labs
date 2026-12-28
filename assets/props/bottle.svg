@@ -1,0 +1,58 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="260" height="280" viewBox="0 0 260 280">
+  <defs>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="25%" stop-color="#d7e6f3" stop-opacity=".20"/>
+      <stop offset="50%" stop-color="#c9dced" stop-opacity=".12"/>
+      <stop offset="75%" stop-color="#eef6fb" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#b9cedf" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a3f63"/>
+      <stop offset="35%" stop-color="#182844"/>
+      <stop offset="100%" stop-color="#0d182b"/>
+    </linearGradient>
+    <linearGradient id="inkSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#445f8a" stop-opacity=".9"/>
+      <stop offset="50%" stop-color="#22385b" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#13243e" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f8fb" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#b7cada" stop-opacity=".25"/>
+    </linearGradient>
+    <filter id="ds" x="-10%" y="-5%" width="130%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <!-- bottle body (square, rounded) -->
+    <rect x="48" y="92" width="164" height="150" rx="18" fill="url(#glass)" stroke="#c8d8e6" stroke-width="2"/>
+    <!-- inner ink mass -->
+    <path d="M62 150 L198 150 L198 224 C198 232 192 238 184 238 L76 238 C68 238 62 232 62 224 Z" fill="url(#ink)"/>
+    <!-- ink surface (visible) -->
+    <ellipse cx="130" cy="150" rx="68" ry="12" fill="url(#inkSurface)"/>
+    <ellipse cx="112" cy="147" rx="24" ry="4" fill="#8aa7cf" opacity=".20"/>
+    <!-- neck -->
+    <path d="M98 58 L162 58 L170 96 L90 96 Z" fill="url(#neck)" stroke="#c8d8e6" stroke-width="1.5"/>
+    <!-- inner neck opening shadow -->
+    <ellipse cx="130" cy="62" rx="46" ry="12" fill="#dce9f3" opacity=".35" stroke="#b9cada" stroke-width="1.2"/>
+    <ellipse cx="130" cy="62" rx="38" ry="8" fill="#9fb3c8" opacity=".25"/>
+    <ellipse cx="130" cy="62" rx="30" ry="5.5" fill="#7f97af" opacity=".18"/>
+    <!-- outer rim -->
+    <path d="M84 62 C84 49 105 42 130 42 C155 42 176 49 176 62 C176 75 155 82 130 82 C105 82 84 75 84 62 Z" fill="none" stroke="#d6e4ef" stroke-width="3"/>
+    <path d="M90 62 C90 52 108 46 130 46 C152 46 170 52 170 62" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".8"/>
+    <!-- glass highlights -->
+    <path d="M60 112 L60 220 C60 228 64 232 72 234" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+    <path d="M200 112 L200 220 C200 228 196 232 188 234" fill="none" stroke="#b7cad9" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+    <path d="M78 108 L78 140" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+    <path d="M182 170 L182 214" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".20"/>
+    <!-- shoulder highlights -->
+    <path d="M96 92 L102 70" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+    <path d="M164 92 L158 70" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".25"/>
+    <!-- subtle label area (blank) -->
+    <rect x="88" y="176" width="84" height="34" rx="4" fill="#eef4f8" opacity=".08" stroke="#dce8f1" stroke-width=".8"/>
+    <!-- base shadow line -->
+    <ellipse cx="130" cy="250" rx="74" ry="8" fill="#000" opacity=".06"/>
+  </g>
+</svg>
