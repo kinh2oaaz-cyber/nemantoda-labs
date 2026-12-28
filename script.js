@@ -285,13 +285,19 @@ setInk();
 function initInkBottle() {
   const btn = $("#ink-bottle-btn");
   if (!btn) return;
+  const pop = $("#ink-pop");
+  const fill = $("#ink-fill");
+  const applyFill = () => { if (fill) fill.style.fill = INKS[ink % INKS.length]; };
+  applyFill();
   btn.addEventListener("click", () => {
     ink = (ink + 1) % INKS.length;
     setInk();
+    applyFill();
     try { localStorage.setItem("nl-ink", String(ink)); } catch (_) {}
     btn.classList.remove("dipping");
     void btn.offsetWidth;
     btn.classList.add("dipping");
+    if (pop) { pop.textContent = INK_NAMES[ink % INK_NAMES.length] + " ink"; pop.classList.add("show"); clearTimeout(pop._t); pop._t = setTimeout(() => pop.classList.remove("show"), 1200); }
     schedule();
   });
 }
@@ -317,7 +323,8 @@ function movePenTo(p, n) {
   if (!pen || !p._len) return;
   const pt = p.getPointAtLength(p._len * n).matrixTransform(p.getScreenCTM());
   pen.style.opacity = "1";
-  pen.style.transform = `translate(${pt.x}px,${pt.y}px)`;
+  // offset so pen tip lands on stroke point
+  pen.style.transform = `translate(${pt.x - 8}px,${pt.y - 86}px)`;
 }
 
 /* ---------- Signature (hero) ---------- */
@@ -457,7 +464,7 @@ function runIntro() {
       const q = strokes[0].getPointAtLength(0).matrixTransform(strokes[0].getScreenCTM());
       if (penEl) {
         penEl.style.opacity = "1";
-        penEl.style.transform = `translate(${q.x + (window.innerWidth - q.x) * (1 - (now - start) / 500)}px,${q.y}px)`;
+        penEl.style.transform = `translate(${q.x + (window.innerWidth - q.x) * (1 - (now - start) / 500) - 8}px,${q.y - 86}px)`;
       }
     }
     raf = requestAnimationFrame(tick);
