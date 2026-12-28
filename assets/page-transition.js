@@ -97,6 +97,16 @@
         else a.setAttribute('href', pageHref('home'));
       });
 
+      // cleanup previous page-mounted components before swap-in scripts
+      ['__nlCleanupTunnel','__nlCleanupOrbit','__nlCleanupLanyard'].forEach((k) => {
+        try { const fn = window[k]; if (typeof fn === 'function') fn(); } catch (e) {}
+        window[k] = null;
+      });
+
+      // update URL before running page scripts so relative imports/paths resolve correctly
+      if (push) history.pushState({ url: url.href }, '', url.href);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
       // re-run page-specific scripts from fetched doc
       document.querySelectorAll('[data-nl-page-script]').forEach(n => n.remove());
       const scripts = Array.from(doc.querySelectorAll('script')).filter(s => {
@@ -115,8 +125,6 @@
       }
 
       if (window.__nlInitPage) window.__nlInitPage();
-      if (push) history.pushState({ url: url.href }, '', url.href);
-      window.scrollTo({ top: 0, behavior: 'auto' });
 
       await reveal();
     } catch (err) {

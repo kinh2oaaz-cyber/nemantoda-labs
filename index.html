@@ -141,10 +141,14 @@
 
     <script type="module">
       const base = './';
+      window.__nlCleanups = window.__nlCleanups || [];
+      const addCleanup = (fn) => { if (typeof fn === 'function') window.__nlCleanups.push(fn); };
+
       // Tunnel hero
       try {
         const m = await import(base + 'assets/perspective-tunnel.js?v=6');
-        m.mountPerspectiveTunnel(document.getElementById('tunnel-mount'), {
+        if (typeof window.__nlCleanupTunnel === 'function') { try { window.__nlCleanupTunnel(); } catch(e){} }
+        window.__nlCleanupTunnel = m.mountPerspectiveTunnel(document.getElementById('tunnel-mount'), {
           eyebrow: 'A TECH CORP. · NEMANTODA LABS',
           title: "Building What's Next,<br><span class='pth-title-muted'>Together.</span>",
           description: 'We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
@@ -161,7 +165,8 @@
         const mountOrbit = () => {
           const el = document.getElementById('moments-orbit-mount');
           if (!el || !orbit.mountOrbitImages) return;
-          orbit.mountOrbitImages(el, {
+          if (typeof window.__nlCleanupOrbit === 'function') { try { window.__nlCleanupOrbit(); } catch(e){} }
+          window.__nlCleanupOrbit = orbit.mountOrbitImages(el, {
             images: [
               'https://picsum.photos/300/300?grayscale&random=1',
               'https://picsum.photos/300/300?grayscale&random=2',
@@ -185,6 +190,7 @@
         mountOrbit();
         window.__nlMountOrbit = mountOrbit;
       } catch(e) {}
+
       // Lanyard
       try {
         const mod = await import(base + 'assets/lanyard.js?v=6');
@@ -192,7 +198,8 @@
           const el = document.getElementById('hero-lanyard');
           if (!el || el.dataset.mounted === '1' || !mod.mountLanyard) return;
           el.dataset.mounted = '1';
-          mod.mountLanyard(el, {
+          if (typeof window.__nlCleanupLanyard === 'function') { try { window.__nlCleanupLanyard(); } catch(e){} }
+          const res = mod.mountLanyard(el, {
             frontImage: base + 'assets/work/dreamy-cloud-laptop.png',
             backImage: base + 'assets/work/dreamy-cloud-laptop.png',
             cardColor: '#f7f7f7',
@@ -204,6 +211,7 @@
             strapColor: '#222',
             metal: 'silver'
           });
+          window.__nlCleanupLanyard = res && typeof res.destroy === 'function' ? () => res.destroy() : (typeof res === 'function' ? res : null);
         };
         mount();
         window.__nlMountLanyard = mount;
@@ -213,7 +221,7 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/site-shell.js?v=12"></script>
+  <script src="assets/site-shell.js?v=13"></script>
   <script src="script.js?v=11"></script>
 </body>
 </html>

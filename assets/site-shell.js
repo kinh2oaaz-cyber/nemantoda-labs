@@ -190,10 +190,14 @@
       const mod = await import(new URL(base + 'assets/ghost-cursor.js?v=7', window.location.href).href);
       if (!mod.mountGhostCursor || mountEl.dataset.mounted === '1') return;
       mountEl.dataset.mounted = '1';
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const lowPower = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+      if (coarse) return;
       mod.mountGhostCursor(mountEl, {
         color: '#d8d8d8', size: 68, trailLength: 46, inertia: 0.48,
         turbulence: 0.45, drift: 0.22, bloomStrength: 0.45,
-        grainIntensity: 0.04, edgeIntensity: 0.18, zIndex: 1
+        grainIntensity: 0.04, edgeIntensity: 0.18, zIndex: 1,
+        maxDevicePixelRatio: lowPower ? 1 : 1.25
       });
       window.__nlMountGhost = () => {}; // already mounted globally
     } catch (e) { /* no-op */ }
@@ -201,7 +205,7 @@
 
   // page transition
   const pt = document.createElement('script');
-  pt.src = base + 'assets/page-transition.js?v=10';
+  pt.src = base + 'assets/page-transition.js?v=11';
   pt.defer = true;
   document.body.appendChild(pt);
 
