@@ -349,9 +349,10 @@ const G = {
   S:[32,"M30 8C22-4 0 0 2 16C4 30 32 28 32 44C32 62 8 64 0 52"]
 };
 
-const sig = $("#sig");
+let sig = $("#sig");
 const strokes = [];
 function buildSignature() {
+  sig = $("#sig");
   if (!sig) return;
   sig.innerHTML = "";
   strokes.length = 0;
