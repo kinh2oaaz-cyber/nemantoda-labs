@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=20">
   <link rel="stylesheet" href="assets/orbit-images.css?v=6">
   <link rel="stylesheet" href="./assets/folder.css?v=1" />
   <link rel="stylesheet" href="./assets/scroll-step-features.css?v=1" />
@@ -200,6 +200,10 @@
           if (!document.getElementById('moments-orbit-mount') || !orbit.mountOrbitImages) return;
           if (typeof window.__nlCleanupOrbit === 'function') { try { window.__nlCleanupOrbit(); } catch(e){} }
           el.dataset.mounted = '1';
+          const w = Math.max(280, Math.min(window.innerWidth - 40, 1100));
+          const radiusX = Math.max(120, Math.min(340, w * 0.32));
+          const radiusY = Math.max(42, Math.min(80, radiusX * 0.24));
+          const itemSize = window.innerWidth < 700 ? 68 : 90;
           window.__nlCleanupOrbit = orbit.mountOrbitImages(el, {
             images: [
               'https://picsum.photos/300/300?grayscale&random=1',
@@ -209,8 +213,8 @@
               'https://picsum.photos/300/300?grayscale&random=5',
               'https://picsum.photos/300/300?grayscale&random=6'
             ],
-            shape: 'ellipse', radiusX: 340, radiusY: 80, rotation: -8,
-            duration: lowPower ? 45 : 30, itemSize: 90, depth: 0.6, showPath: true,
+            shape: 'ellipse', radiusX, radiusY, rotation: -8,
+            duration: lowPower ? 45 : 30, itemSize, depth: 0.6, showPath: true,
             pathColor: 'rgba(255,255,255,0.28)', centerContent: '<h2 class="orbit-moments-title">Moments</h2>'
           });
         } catch(e) {}
