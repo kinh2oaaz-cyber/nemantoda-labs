@@ -37,7 +37,6 @@ export function mountPerspectiveTunnel(container, opts = {}) {
       </div>
       <div class="pth-bottom">
         <span class="pth-caption" aria-live="polite"></span>
-        <span class="pth-hint">Scroll to travel</span>
         <span class="pth-counter"></span>
       </div>
     </div>`;
