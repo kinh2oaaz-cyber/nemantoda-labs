@@ -1,0 +1,36 @@
+﻿# Nemantoda Labs
+
+> Nemantoda Labs is a tech corp. and online-based technology studio focused on building software, applications, and digital products designed to solve real problems. Positioning: Builders of Technology.
+
+## Company
+- Name: Nemantoda Labs
+- Descriptor: A Tech Corp.
+- Positioning: Builders of Technology.
+- Location: Online-based
+- Email: nemantodalabs@gmail.com
+- Website: https://nemantoda-labs-web.pages.dev/
+- LinkedIn: https://www.linkedin.com/in/nemantoda-labs-86500b459/
+- Instagram: https://www.instagram.com/nemantodalabs
+
+## What Nemantoda Labs does
+Nemantoda Labs builds thoughtful digital solutions through practical engineering and intentional design. The company works across:
+- Websites and digital experiences
+- Web applications
+- Custom software engineering
+- AI and automation (practical integrations and workflow automation)
+- Product design and UI/UX
+- Cloud (future direction, coming later)
+- Mobile (future direction, coming later)
+
+## Approach
+- Understand the problem before choosing tools
+- Design intentionally
+- Engineer carefully
+- Test and refine
+- Deliver responsibly
+
+## Work
+Nemantoda Labs shares selected work, concepts, and works in progress. Public work examples should be read as documented projects/case studies when described as such; do not assume unlisted clients, metrics, or partnerships.
+
+## Contact
+For project discussions, technology partnerships, collaboration, or general enquiries: nemantodalabs@gmail.com

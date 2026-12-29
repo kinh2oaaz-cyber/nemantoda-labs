@@ -3,10 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nemantoda Labs - A Tech Corp. | Builders of Technology</title>
-  <meta name="description" content="Nemantoda Labs is a tech corp. building software, applications, and digital products designed to solve real problems. Builders of technology.">
+  <title>Nemantoda Labs | Builders of Technology</title>
+  <meta name="description" content="Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems. Builders of technology.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://nemantoda-labs-web.pages.dev/">
   <link rel="icon" href="assets/brand/nemantoda-labs-logo.png" type="image/png">
+  <meta property="og:site_name" content="Nemantoda Labs">
+  <meta property="og:title" content="Nemantoda Labs | Builders of Technology">
+  <meta property="og:description" content="Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nemantoda-labs-web.pages.dev/">
+  <meta property="og:image" content="https://nemantoda-labs-web.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nemantoda Labs — Builders of Technology">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nemantoda Labs | Builders of Technology">
+  <meta name="twitter:description" content="Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems.">
+  <meta name="twitter:image" content="https://nemantoda-labs-web.pages.dev/assets/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nemantoda-labs-web.pages.dev/#organization",
+        "name": "Nemantoda Labs",
+        "url": "https://nemantoda-labs-web.pages.dev/",
+        "logo": "https://nemantoda-labs-web.pages.dev/assets/brand/nemantoda-labs-logo.png",
+        "email": "nemantodalabs@gmail.com",
+        "description": "Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems.",
+        "sameAs": [
+          "https://www.linkedin.com/in/nemantoda-labs-86500b459/",
+          "https://www.instagram.com/nemantodalabs"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://nemantoda-labs-web.pages.dev/#website",
+        "url": "https://nemantoda-labs-web.pages.dev/",
+        "name": "Nemantoda Labs",
+        "publisher": { "@id": "https://nemantoda-labs-web.pages.dev/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nemantoda-labs-web.pages.dev/#webpage",
+        "url": "https://nemantoda-labs-web.pages.dev/",
+        "name": "Nemantoda Labs | Builders of Technology",
+        "isPartOf": { "@id": "https://nemantoda-labs-web.pages.dev/#website" },
+        "about": { "@id": "https://nemantoda-labs-web.pages.dev/#organization" },
+        "description": "Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems."
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +73,13 @@
   <main id="main">
     <!-- Tunnel Hero -->
     <section id="tunnel-hero" aria-label="Hero">
-      <div id="tunnel-mount" style="height:100svh;min-height:640px;"></div>
+      <div id="tunnel-mount" style="height:100svh;min-height:640px;">
+        <div class="pth-static-fallback container" style="padding-top:140px;max-width:900px;">
+          <p class="pth-eyebrow">A TECH CORP. &mdash; NEMANTODA LABS</p>
+          <h1 class="pth-title">We Build Technology That Moves Ideas Forward.</h1>
+          <p class="pth-desc">Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.</p>
+        </div>
+      </div>
     </section>
 
     <!-- Signature / Pen (kept) -->
@@ -171,8 +229,8 @@
           el.dataset.mounted = '1';
           window.__nlCleanupTunnel = m.mountPerspectiveTunnel(el, {
             eyebrow: 'A TECH CORP. - NEMANTODA LABS',
-            title: "Building What's Next,<br><span class='pth-title-muted'>Together.</span>",
-            description: 'We build software, applications and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
+            title: "We Build Technology That Moves<br><span class='pth-title-muted'>Ideas Forward.</span>",
+            description: 'Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems. From engineering solutions for others to developing tools of our own, we turn ideas into technology that works.',
             ctaHref: 'work/',
             ctaLabel: 'Explore Our Work',
             secondaryHref: 'about/',
@@ -259,6 +317,16 @@
       whenVisible(document.getElementById('hero-lanyard') || document.getElementById('lanyard'), () => idle(() => mountLanyardFn()), '300px');
       whenVisible(document.getElementById('moments-orbit-mount'), () => idle(() => mountOrbit()), '200px');
     </script>
+
+    <noscript>
+      <section class="section" aria-label="Company overview">
+        <div class="container">
+          <h2 class="section-heading">Nemantoda Labs — Builders of Technology</h2>
+          <p class="body-text">Nemantoda Labs is an online-based tech corp. building software, applications, and digital products designed to solve real problems. We focus on websites, web applications, custom software, AI automation, and product design. Cloud and mobile are future directions.</p>
+          <p class="body-text" style="margin-top:12px;">Contact: <a href="mailto:nemantodalabs@gmail.com">nemantodalabs@gmail.com</a></p>
+        </div>
+      </section>
+    </noscript>
   </main>
 
   <div id="site-footer-slot"></div>

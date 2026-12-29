@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+Disallow: /nl-0928d57f-973fed628b4c/
+
+Sitemap: https://nemantoda-labs-web.pages.dev/sitemap.xml
