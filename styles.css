@@ -554,3 +554,49 @@ main { overflow-x: clip; }
     body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
 }
+
+
+/* Orbit shimmer buttons */
+.btn-primary,
+.pth-btn:not(.pth-btn-ghost) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0a0a0a !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.22) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+}
+.btn-primary::before,
+.pth-btn:not(.pth-btn-ghost)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 0deg, transparent 0 290deg, rgba(255,255,255,0.95) 340deg, transparent 360deg);
+  animation: orbitSpin 2.8s linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+.btn-primary::after,
+.pth-btn:not(.pth-btn-ghost)::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: inherit;
+  background: #0a0a0a;
+  z-index: -1;
+  pointer-events: none;
+}
+.btn-primary > *,
+.pth-btn:not(.pth-btn-ghost) > * { position: relative; z-index: 1; }
+.btn-primary:hover,
+.pth-btn:not(.pth-btn-ghost):hover { transform: translateY(-1px); }
+@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before,
+  .pth-btn:not(.pth-btn-ghost)::before { animation: none; opacity: 0.35; }
+}

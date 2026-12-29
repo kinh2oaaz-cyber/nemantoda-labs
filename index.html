@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <link rel="stylesheet" href="assets/orbit-images.css?v=6">
   <link rel="stylesheet" href="./assets/folder.css?v=1" />
   <link rel="stylesheet" href="./assets/scroll-step-features.css?v=1" />
@@ -223,7 +223,7 @@
         const el = document.getElementById('tunnel-mount');
         if (!el || el.dataset.mounted === '1') return;
         try {
-          const m = await import(base + 'assets/perspective-tunnel.js?v=10');
+          const m = await import(base + 'assets/perspective-tunnel.js?v=11');
           if (!document.getElementById('tunnel-mount')) return;
           if (typeof window.__nlCleanupTunnel === 'function') { try { window.__nlCleanupTunnel(); } catch(e){} }
           el.dataset.mounted = '1';
